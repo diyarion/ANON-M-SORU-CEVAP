@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maske – Anonim Soru Oyunu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bar"><i></i></div>
+<header>
+  <h1>maske</h1>
+  <button id="code" class="pill" hidden title="Kodu kopyala"></button>
+</header>
+
+<main>
+  <section id="home" class="screen on">
+    <h2>Kimin yazdığını kimse bilmesin.</h2>
+    <p class="sub">Herkes bir soru yazar, herkes anonim cevap verir. Sonunda hepsi ortak ekranda.</p>
+    <label>İsmin<input id="name" maxlength="16" placeholder="Örn. Diyar" autocomplete="off"></label>
+    <button id="create" class="btn">Oda kur</button>
+    <div class="or">ya da koda katıl</div>
+    <div class="row">
+      <input id="codeIn" maxlength="4" placeholder="KOD" autocomplete="off" class="codeIn">
+      <button id="join" class="btn ghost">Katıl</button>
+    </div>
+  </section>
+
+  <section id="lobby" class="screen">
+    <h2>Oyuncular</h2>
+    <div class="chips" id="lobbyChips"></div>
+    <p class="sub" id="lobbyHint"></p>
+    <div class="set" id="setBox">
+      <label>Soru yazma süresi (sn)<input id="wt" type="number" min="30" max="300"></label>
+      <label>Soru başına cevap süresi (sn)<input id="at" type="number" min="15" max="180"></label>
+    </div>
+    <button id="start" class="btn">Oyunu başlat</button>
+    <button class="link leave">Odadan çık</button>
+  </section>
+
+  <section id="write" class="screen">
+    <div class="tm"></div>
+    <h2>Herkese sorulacak bir soru yaz</h2>
+    <p class="sub">İsmin görünmeyecek. Cesur ya da eğlenceli bir şey yaz.</p>
+    <textarea id="qIn" maxlength="200" rows="4" placeholder="Örn. Bu grupta kim ilk evlenir?"></textarea>
+    <div class="count"><span id="qc">0</span>/200</div>
+    <button id="qSend" class="btn">Soruyu gönder</button>
+  </section>
+
+  <section id="answer" class="screen">
+    <div class="tm"></div>
+    <div class="prog" id="aProg"></div>
+    <div class="slip big" id="aQ"></div>
+    <textarea id="aIn" maxlength="300" rows="4" placeholder="Cevabın anonim kalacak…"></textarea>
+    <div class="row">
+      <button id="aSkip" class="btn ghost">Atla</button>
+      <button id="aSend" class="btn">Cevapla</button>
+    </div>
+  </section>
+
+  <section id="wait" class="screen">
+    <div class="tm"></div>
+    <h2 id="waitTitle"></h2>
+    <p class="sub">Herkes bitirince ya da süre dolunca devam edilir. Odadan çıkanlar beklenmez.</p>
+    <div class="chips" id="waitChips"></div>
+  </section>
+
+  <section id="reveal" class="screen">
+    <div class="prog" id="rProg"></div>
+    <div class="slip big" id="rQ"></div>
+    <div id="rA" class="notes"></div>
+    <button id="next" class="btn"></button>
+    <p class="sub" id="nextHint"></p>
+  </section>
+
+  <section id="end" class="screen">
+    <h2>Oyun bitti</h2>
+    <p class="sub">Kimin ne yazdığı sır olarak kaldı.</p>
+    <button id="again" class="btn">Yeni tur</button>
+    <button class="link leave">Odadan çık</button>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

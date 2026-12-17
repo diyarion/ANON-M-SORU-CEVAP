@@ -1,0 +1,54 @@
+:root{--ink:#17142b;--surf:#231f44;--line:#3a3466;--paper:#f4efe6;--txt:#ece8ff;--mute:#a49fcb;
+--yel:#ffd84d;--mint:#6ee7c8;--rose:#ff7aa8;--lil:#b9a6ff}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink)}
+body{min-height:100vh;color:var(--txt);font:400 16px/1.5 'DM Sans',system-ui,sans-serif;
+background:radial-gradient(900px 500px at 85% -10%,#3b2f7a55,transparent),var(--ink);padding-bottom:60px}
+header{display:flex;justify-content:space-between;align-items:center;max-width:620px;margin:0 auto;padding:22px 20px 6px}
+h1{font:800 30px 'Bricolage Grotesque',sans-serif;letter-spacing:-1px;color:var(--yel);transform:rotate(-2deg)}
+h2{font:800 28px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.5px;margin:10px 0 8px}
+.sub{color:var(--mute);margin-bottom:18px}
+main{max-width:620px;margin:0 auto;padding:10px 20px}
+.screen{display:none}.screen.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.pill{background:var(--surf);color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:6px 16px;
+font:700 17px 'Bricolage Grotesque',sans-serif;letter-spacing:3px;cursor:pointer}
+label{display:block;color:var(--mute);font-size:14px;margin-bottom:14px}
+input,textarea{width:100%;margin-top:6px;background:var(--surf);color:var(--txt);border:1.5px solid var(--line);
+border-radius:12px;padding:13px 14px;font:inherit;resize:none;outline:none;transition:border-color .15s}
+input:focus,textarea:focus{border-color:var(--yel)}
+.codeIn{text-align:center;text-transform:uppercase;letter-spacing:6px;font:800 20px 'Bricolage Grotesque';margin:0}
+.btn{width:100%;border:0;border-radius:12px;padding:14px;font:700 16px 'DM Sans';cursor:pointer;color:var(--ink);
+background:var(--yel);transition:transform .1s,filter .15s;margin-top:6px}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--txt);border:1.5px solid var(--line)}
+.link{background:none;border:0;color:var(--mute);margin:14px auto 0;display:block;cursor:pointer;text-decoration:underline;font:inherit}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.row .btn{margin:0}
+.or{text-align:center;color:var(--mute);font-size:14px;margin:18px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.chip{background:var(--surf);border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:500}
+.chip.ok{border-color:var(--mint);color:var(--mint)}.chip.off{opacity:.4;text-decoration:line-through}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+.count{text-align:right;color:var(--mute);font-size:13px;margin:4px 0 6px}
+#bar{position:fixed;inset:0 0 auto;height:5px;background:transparent;z-index:9}
+#bar i{display:block;height:100%;width:0;background:var(--yel);transition:width .25s linear}
+#bar.low i{background:var(--rose)}
+.tm{font:800 34px 'Bricolage Grotesque';color:var(--yel);font-variant-numeric:tabular-nums}
+.prog{color:var(--mute);font-size:14px;margin-bottom:10px}
+.slip{background:var(--paper);color:#201a3a;border-radius:6px;padding:22px 20px;font:600 20px/1.35 'Bricolage Grotesque';
+transform:rotate(-1deg);box-shadow:0 10px 0 -4px #0004,0 18px 30px #0005;margin:6px 0 22px;overflow-wrap:anywhere}
+.slip.big{font-size:24px}
+.notes{display:grid;gap:14px;margin-bottom:24px}
+.note{padding:16px 18px;border-radius:4px;color:#20183a;font-weight:500;overflow-wrap:anywhere;
+box-shadow:0 6px 18px #0004;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.note:nth-child(4n+1){background:var(--yel);transform:rotate(1.2deg)}
+.note:nth-child(4n+2){background:var(--mint);transform:rotate(-1deg)}
+.note:nth-child(4n+3){background:var(--rose);transform:rotate(.8deg)}
+.note:nth-child(4n){background:var(--lil);transform:rotate(-1.4deg)}
+.none{color:var(--mute);text-align:center;padding:18px}
+@keyframes pop{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--rose);color:var(--ink);
+padding:11px 20px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;z-index:10}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
